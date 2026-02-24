@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSA To-Do List</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>DSA To-Do List</h1>
+      <p class="subtitle">Array · Hash Map · Stack (Undo) · Queue</p>
+    </header>
+
+    <section class="task-input-section">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="What do you need to do?"
+        autocomplete="off"
+      />
+      <button id="add-task-btn">Add Task</button>
+    </section>
+
+    <section class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <div class="actions">
+        <button id="undo-btn" disabled>Undo Last Action</button>
+        <button id="clear-all-btn">Clear All</button>
+      </div>
+    </section>
+
+    <section class="task-list-section">
+      <ul id="task-list"></ul>
+      <p id="empty-state" class="empty-state">No tasks yet. Add one above!</p>
+    </section>
+
+    <section class="queue-section">
+      <h2>Scheduled Task Queue (FIFO)</h2>
+      <p class="queue-hint">
+        Click the clock icon on a task to enqueue it for later.
+      </p>
+      <div class="queue-controls">
+        <button id="process-next-btn" disabled>Process Next Scheduled Task</button>
+      </div>
+      <ul id="queue-list"></ul>
+    </section>
+
+    <footer class="app-footer">
+      <details>
+        <summary>DSA & Time Complexity Overview</summary>
+        <div class="details-content">
+          <p><strong>Core data structures:</strong></p>
+          <ul>
+            <li>Array & Hash Map for storing and looking up tasks by ID.</li>
+            <li>Stack for undoing the last operation.</li>
+            <li>Queue (FIFO) for optional task scheduling.</li>
+          </ul>
+          <p><strong>Typical time complexities:</strong></p>
+          <ul>
+            <li>Add task: \(O(1)\) average (array push + hash insert).</li>
+            <li>Lookup by ID: \(O(1)\) average (hash map).</li>
+            <li>Edit / toggle complete: \(O(1)\) average (hash lookup + update).</li>
+            <li>Delete task: \(O(n)\) in worst case (removing from array and updating indices).</li>
+            <li>Undo last action: \(O(1)\) for stack pop + corresponding update.</li>
+          </ul>
+        </div>
+      </details>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
